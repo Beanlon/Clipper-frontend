@@ -115,10 +115,10 @@ export function SceneRangeSlider({
     <div className="rounded-xl border border-border bg-bg-sidebar px-3.5 pb-3.5 pt-3">
       <div className="mb-2 flex items-center justify-between">
         <span className="text-[11px] font-semibold text-[#B0B8C0]">
-          Scene range
+          Trim with the handles
         </span>
         <span className="text-[11px] font-semibold text-accent">
-          {selected.toFixed(1)}s selected
+          {Math.round(selected)}s selected
         </span>
       </div>
 

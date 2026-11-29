@@ -5,22 +5,33 @@
 
 export type ClipStatus = "ready" | "processing" | "draft";
 
+export type CaptionStyle = "Bold" | "Karaoke" | "Minimal";
+
 export type LibraryItem = {
   id: string;
   title: string;
+  filename: string;
+  captionOverlay: string;
   status: ClipStatus;
   scenes: number;
-  captionStyle: string;
-  framing: string;
+  captionStyle: CaptionStyle;
+  framing: "9:16" | "16:9" | "1:1";
   language: string;
+  durationLabel: string;
+  sizeLabel: string;
+  editedLabel: string;
+  progress?: number;
+  progressLabel?: string;
   local: true;
 };
 
 export type CreateSettings = {
-  captions: "Clean" | "Highlight" | "Pop" | "Box";
+  captions: CaptionStyle;
   framing: "9:16" | "16:9" | "1:1";
   language: "English" | "Filipino";
   scenesMode: "Manual slider";
+  projectName: string;
+  exportPath: string;
 };
 
 export type SceneRange = {
@@ -28,69 +39,108 @@ export type SceneRange = {
   label: string;
   inSec: number;
   outSec: number;
+  suggested?: boolean;
 };
 
 const AUTH_KEY = "clipper.auth";
+const AUTH_EMAIL_KEY = "clipper.auth.email";
 const SETTINGS_KEY = "clipper.createSettings";
 const SCENES_KEY = "clipper.scenes";
 const SOURCE_KEY = "clipper.source";
 
 export const DEFAULT_SETTINGS: CreateSettings = {
-  captions: "Clean",
+  captions: "Bold",
   framing: "9:16",
   language: "English",
   scenesMode: "Manual slider",
+  projectName: "A little further",
+  exportPath: "~/Downloads/Clipper",
 };
 
 export const MOCK_LIBRARY: LibraryItem[] = [
   {
     id: "1",
-    title: "interview-cut",
-    status: "ready",
-    scenes: 2,
-    captionStyle: "Clean",
-    framing: "9:16",
-    language: "EN",
-    local: true,
-  },
-  {
-    id: "2",
-    title: "podcast bite",
+    title: "A little further",
+    filename: "cordillera_morning.mp4",
+    captionOverlay: "TAKE THE LONG WAY.",
     status: "ready",
     scenes: 1,
     captionStyle: "Bold",
     framing: "9:16",
-    language: "Filipino",
+    language: "EN",
+    durationLabel: "00:32",
+    sizeLabel: "12MB · MP4",
+    editedLabel: "Edited 2h ago",
+    local: true,
+  },
+  {
+    id: "2",
+    title: "The ridge walk",
+    filename: "ridge_walk.mp4",
+    captionOverlay: "KEEP GOING.",
+    status: "ready",
+    scenes: 1,
+    captionStyle: "Bold",
+    framing: "9:16",
+    language: "EN",
+    durationLabel: "00:24",
+    sizeLabel: "9MB · MP4",
+    editedLabel: "Edited yesterday",
     local: true,
   },
   {
     id: "3",
-    title: "vlog highlight",
+    title: "Above the clouds",
+    filename: "clouds_cut.mp4",
+    captionOverlay: "STILL CLIMBING.",
     status: "processing",
-    scenes: 3,
-    captionStyle: "Clean",
+    scenes: 2,
+    captionStyle: "Karaoke",
     framing: "9:16",
     language: "EN",
+    durationLabel: "00:41",
+    sizeLabel: "—",
+    editedLabel: "Processing",
+    progress: 64,
+    progressLabel: "Building captions… 64%",
     local: true,
   },
   {
     id: "4",
-    title: "hook test",
+    title: "Hook test",
+    filename: "hook_draft.mp4",
+    captionOverlay: "WAIT FOR IT.",
     status: "draft",
     scenes: 1,
-    captionStyle: "Pop",
+    captionStyle: "Minimal",
     framing: "9:16",
     language: "EN",
+    durationLabel: "00:18",
+    sizeLabel: "Draft",
+    editedLabel: "Draft · local",
     local: true,
   },
 ];
 
 export const DEFAULT_SCENES: SceneRange[] = [
-  { id: "s1", label: "Scene 1", inSec: 12, outSec: 28.5 },
-  { id: "s2", label: "Scene 2", inSec: 64.2, outSec: 82 },
+  { id: "s1", label: "01 A little further", inSec: 8, outSec: 40 },
+  {
+    id: "s2",
+    label: "02 The ridge walk",
+    inSec: 64,
+    outSec: 88,
+    suggested: true,
+  },
+  {
+    id: "s3",
+    label: "03 Above the clouds",
+    inSec: 120,
+    outSec: 150,
+    suggested: true,
+  },
 ];
 
-export const SOURCE_DURATION_SEC = 12 * 60 + 48;
+export const SOURCE_DURATION_SEC = 3 * 60 + 42;
 
 export function isSignedIn(): boolean {
   if (typeof window === "undefined") return false;
@@ -101,12 +151,23 @@ export function isSignedIn(): boolean {
   }
 }
 
-export function signInMock(_email?: string): void {
+export function getSignedInEmail(): string {
+  if (typeof window === "undefined") return "alex@studio.com";
+  try {
+    return localStorage.getItem(AUTH_EMAIL_KEY) || "alex@studio.com";
+  } catch {
+    return "alex@studio.com";
+  }
+}
+
+export function signInMock(email?: string): void {
   localStorage.setItem(AUTH_KEY, "1");
+  if (email) localStorage.setItem(AUTH_EMAIL_KEY, email);
 }
 
 export function signOutMock(): void {
   localStorage.removeItem(AUTH_KEY);
+  localStorage.removeItem(AUTH_EMAIL_KEY);
 }
 
 export function loadSettings(): CreateSettings {
@@ -143,7 +204,10 @@ export function saveSourceStub(payload: {
   kind: "youtube" | "file";
   label: string;
 }): void {
-  localStorage.setItem(SOURCE_KEY, JSON.stringify({ ...payload, at: Date.now() }));
+  localStorage.setItem(
+    SOURCE_KEY,
+    JSON.stringify({ ...payload, at: Date.now() }),
+  );
 }
 
 export function loadSourceStub(): { kind: string; label: string } | null {

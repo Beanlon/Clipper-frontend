@@ -6,17 +6,20 @@
   --bg-panel: #151a1e;
   --bg-stage: #0a0f12;
   --bg-accent-soft: #0a2e24;
-  --bg-nav-active: #1a1f24;
+  --bg-nav-active: #0f2a22;
   --border: #1f242b;
   --border-strong: #2a313a;
   --text: #f4f6f8;
   --text-muted: #8b949e;
   --text-faint: #5a6a72;
   --accent: #00c48a;
-  --accent-ink: #0e1518;
-  --editor-bg: #1a1a1a;
+  --accent-ink: #06140f;
+  --editor-bg: #0e0e0e;
   --editor-panel: #181818;
   --editor-chrome: #121212;
+  --status-ready: #00c48a;
+  --status-processing: #4aa3ff;
+  --status-draft: #8b949e;
 }
 
 @theme inline {
@@ -36,6 +39,9 @@
   --color-editor-bg: var(--editor-bg);
   --color-editor-panel: var(--editor-panel);
   --color-editor-chrome: var(--editor-chrome);
+  --color-status-ready: var(--status-ready);
+  --color-status-processing: var(--status-processing);
+  --color-status-draft: var(--status-draft);
   --font-sans: var(--font-dm-sans);
   --font-brand: var(--font-syne);
 }
@@ -55,7 +61,6 @@ body {
   font-family: var(--font-syne), system-ui, sans-serif;
 }
 
-/* Filmstrip scrubber */
 .filmstrip-track {
   background: linear-gradient(
     90deg,
@@ -69,5 +74,16 @@ body {
 }
 
 .preview-gradient {
-  background: linear-gradient(180deg, #2a3238, #0a0f12);
+  background:
+    linear-gradient(180deg, rgba(11, 13, 16, 0.15), rgba(11, 13, 16, 0.55)),
+    url("/preview-scene.jpg") center / cover no-repeat;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 12, 0.35) 0%,
+    rgba(8, 10, 12, 0.15) 40%,
+    rgba(8, 10, 12, 0.72) 100%
+  );
 }

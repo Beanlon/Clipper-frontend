@@ -29,6 +29,11 @@
   --status-warn: #e8a838;
   --status-fail: #e85d4a;
   --track-audio: #2dd4a0;
+  --track-audio-surface: #13251f;
+  --track-video: #5b8def;
+  --track-video-surface: #152033;
+  --track-text: #e8792b;
+  --track-text-surface: #2a180c;
   --radius: 0.625rem;
 }
 
@@ -56,6 +61,11 @@
   --color-status-warn: var(--status-warn);
   --color-status-fail: var(--status-fail);
   --color-track-audio: var(--track-audio);
+  --color-track-audio-surface: var(--track-audio-surface);
+  --color-track-video: var(--track-video);
+  --color-track-video-surface: var(--track-video-surface);
+  --color-track-text: var(--track-text);
+  --color-track-text-surface: var(--track-text-surface);
   --font-sans: var(--font-space-grotesk);
   --font-brand: var(--font-space-grotesk);
   --font-mono: var(--font-ibm-plex-mono);

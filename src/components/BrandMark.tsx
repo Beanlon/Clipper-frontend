@@ -11,7 +11,7 @@ export function BrandMark({ className = "size-7" }: { className?: string }) {
         fill="none"
         strokeWidth="7"
         strokeLinecap="round"
-        className="stroke-accent-ink"
+        className="stroke-ink-foreground"
       />
     </svg>
   );

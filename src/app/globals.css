@@ -1,34 +1,44 @@
 @import "tailwindcss";
 
 /*
- * Lovable Clip Studio visual SoT — dark studio chrome + warm orange primary.
- * Accent ≈ oklch(0.646 0.21 38). Replaces prior mint #00C48A CapCut-Figma tokens.
+ * Visual SoT: Lovable Clip Studio / Cutline light chrome + warm orange primary
+ * (oklch(0.646 0.21 38) ≈ #E8792B). Removes mint CapCut-Figma leftovers.
  */
 :root {
-  color-scheme: dark;
-  --bg-app: #0b0d10;
-  --bg-sidebar: #12151a;
-  --bg-panel: #171a20;
-  --bg-panel-raised: #1c2027;
-  --bg-stage: #0a0c10;
-  --bg-accent-soft: #2a180c;
-  --bg-nav-active: #24160e;
-  --border: #252a33;
-  --border-strong: #343b46;
-  --text: #f4f6f8;
-  --text-muted: #8b949e;
-  --text-faint: #5c6672;
+  color-scheme: light;
+  --bg-app: #f7f5f2;
+  --bg-sidebar: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-panel-raised: #f1eeea;
+  --bg-stage: #ebe7e2;
+  --bg-accent-soft: #fdeedf;
+  --bg-nav-active: #f6efe8;
+  --border: #e4dfd8;
+  --border-strong: #d4cdc3;
+  --text: #1c1916;
+  --text-muted: #6f675e;
+  --text-faint: #9a9186;
   --accent: #e8792b;
-  --accent-ink: #14110e;
-  --editor-bg: #0e0e0e;
-  --editor-panel: #181818;
-  --editor-chrome: #121212;
+  --accent-ink: #1c140e;
+  --ink: #1c1916;
+  --ink-foreground: #faf8f5;
+  --editor-bg: #f7f5f2;
+  --editor-panel: #ffffff;
+  --editor-chrome: #ffffff;
   --status-ready: #e8792b;
-  --status-processing: #4aa3ff;
-  --status-draft: #8b949e;
-  --status-warn: #e8a838;
-  --status-fail: #e85d4a;
-  --track-audio: #2dd4a0;
+  --status-processing: #3b82f6;
+  --status-draft: #9a9186;
+  --status-warn: #d97706;
+  --status-fail: #dc2626;
+  --score: #d97706;
+  --score-surface: #fdeedf;
+  --track-video: #3b82f6;
+  --track-video-surface: #dbeafe;
+  --track-text: #e8792b;
+  --track-text-surface: #fdeedf;
+  --track-audio: #14b8a6;
+  --track-audio-surface: #ccfbf1;
+  --playhead: #e8792b;
   --radius: 0.625rem;
 }
 
@@ -47,6 +57,8 @@
   --color-text-faint: var(--text-faint);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
   --color-editor-bg: var(--editor-bg);
   --color-editor-panel: var(--editor-panel);
   --color-editor-chrome: var(--editor-chrome);
@@ -55,7 +67,15 @@
   --color-status-draft: var(--status-draft);
   --color-status-warn: var(--status-warn);
   --color-status-fail: var(--status-fail);
+  --color-score: var(--score);
+  --color-score-surface: var(--score-surface);
+  --color-track-video: var(--track-video);
+  --color-track-video-surface: var(--track-video-surface);
+  --color-track-text: var(--track-text);
+  --color-track-text-surface: var(--track-text-surface);
   --color-track-audio: var(--track-audio);
+  --color-track-audio-surface: var(--track-audio-surface);
+  --color-playhead: var(--playhead);
   --font-sans: var(--font-space-grotesk);
   --font-brand: var(--font-space-grotesk);
   --font-mono: var(--font-ibm-plex-mono);
@@ -100,26 +120,26 @@ body {
 .filmstrip-track {
   background: linear-gradient(
     90deg,
-    #3a454d,
-    #2a343c 20%,
-    #4a5560 40%,
-    #2e3840 60%,
-    #3d4852 80%,
-    #3a454d
+    #d8d2c8,
+    #ebe7e2 20%,
+    #cfc7bb 40%,
+    #e4dfd8 60%,
+    #d4cdc3 80%,
+    #d8d2c8
   );
 }
 
 .preview-gradient {
   background:
-    linear-gradient(180deg, rgba(11, 13, 16, 0.15), rgba(11, 13, 16, 0.55)),
+    linear-gradient(180deg, rgba(28, 25, 22, 0.08), rgba(28, 25, 22, 0.45)),
     url("/preview-scene.jpg") center / cover no-repeat;
 }
 
 .hero-scrim {
   background: linear-gradient(
     180deg,
-    rgba(8, 10, 12, 0.35) 0%,
-    rgba(8, 10, 12, 0.15) 40%,
-    rgba(8, 10, 12, 0.72) 100%
+    rgba(28, 25, 22, 0.45) 0%,
+    rgba(28, 25, 22, 0.2) 40%,
+    rgba(28, 25, 22, 0.78) 100%
   );
 }

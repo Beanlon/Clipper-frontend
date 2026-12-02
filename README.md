@@ -1,6 +1,6 @@
 # Clipper
 
-Local-first Whop clipping desk — dark CapCut-style studio with brief → scenes → compliance → export.
+Local-first Whop clipping desk — Cutline-style studio with brief → scenes → compliance → export.
 
 **Stack:** Next.js (App Router) · React · TypeScript · Tailwind CSS  
 **Visual SoT:** [Lovable Clip Studio](https://lovable.dev/projects/2a1d3ed1-1468-50c4-83f5-4ef408085273)
@@ -14,18 +14,18 @@ Local-first Whop clipping desk — dark CapCut-style studio with brief → scene
 | `/create` | Source + Whop brief parse + clip style |
 | `/scenes` | Filmstrip In/Out slider + 9:16 live preview |
 | `/result` | Preview · compliance checklist · Save / Edit |
-| `/editor` | CapCut NLE shell (tools · bin · preview · inspector · timeline) |
+| `/editor` | Cutline NLE (clips rail · 9:16 preview · Score & Script · T1/V1/A1) |
 | `/settings` | Defaults + local storage + sign out |
 
-## Dark studio tokens (Lovable orange)
+## Studio tokens (Lovable Cutline)
 
 | Token | Value |
 |---|---|
-| `bg/app` | `#0B0D10` |
-| `bg/sidebar` | `#12151A` |
-| `bg/panel` | `#171A20` |
-| `bg/stage` | `#0A0C10` |
+| `bg/app` | `#F7F5F2` |
+| `bg/panel` | `#FFFFFF` |
+| `bg/stage` | `#EBE7E2` |
 | `accent` | `#E8792B` ≈ `oklch(0.646 0.21 38)` |
+| `ink` | `#1C1916` (primary buttons / Export) |
 | Fonts | Space Grotesk · IBM Plex Mono |
 
 ## Run locally

@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import { SceneRangeSlider } from "@/components/SceneRangeSlider";
 import {
   FlowStepper,
-  WorkspaceTopBar,
+  PageHeader,
 } from "@/components/WorkspaceChrome";
+import { btnPrimary } from "@/components/ui-bits";
 import { formatTimecode } from "@/lib/format";
 import {
   DEFAULT_SCENES,
@@ -110,23 +111,17 @@ export default function ScenesPage() {
   const selectedDur = Math.max(0, active.outSec - active.inSec);
 
   return (
-    <>
-      <WorkspaceTopBar crumb="Select scenes" />
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div className="flex flex-wrap items-start justify-between gap-3 px-8 pt-6">
-          <div>
-            <h1 className="font-brand text-[28px] font-bold text-text">
-              Select your moments
-            </h1>
-            <p className="mt-1 text-[13px] text-text-muted">
-              {settings?.projectName ?? "A little further"} / cordillera_morning.mp4
-            </p>
-          </div>
+    <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-6 sm:px-8">
+          <PageHeader
+            title="Scenes"
+            subtitle={`${settings?.projectName ?? "TradeFlow Q&A"} / tradeflow-qna-full.mp4 · Step 2 of 3`}
+          />
           <FlowStepper active="scenes" />
         </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 px-8 py-5 xl:grid-cols-[1.2fr_0.85fr]">
-          <section className="flex min-h-0 flex-col rounded-2xl border border-border bg-bg-panel p-4">
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 px-5 py-5 sm:px-8 xl:grid-cols-[1.2fr_0.85fr]">
+          <section className="flex min-h-0 flex-col rounded-xl border border-border bg-bg-panel p-4">
             <div className="relative flex min-h-[300px] flex-1 items-center justify-center rounded-xl bg-bg-stage">
               <div className="relative aspect-[9/16] w-[180px] overflow-hidden rounded-xl border border-border-strong shadow-[0_12px_40px_rgba(0,0,0,.45)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -136,8 +131,11 @@ export default function ScenesPage() {
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-3 bottom-16 text-center">
-                  <span className="inline-block rounded bg-black/55 px-2 py-1 text-[13px] font-bold tracking-wide text-white">
-                    TAKE THE LONG WAY.
+                  <span className="inline-block rounded bg-accent px-2 py-1 text-[13px] font-extrabold tracking-wide text-accent-ink uppercase">
+                    MOST
+                  </span>{" "}
+                  <span className="text-[13px] font-extrabold tracking-wide text-white uppercase">
+                    TRADERS QUIT
                   </span>
                 </div>
               </div>
@@ -184,9 +182,9 @@ export default function ScenesPage() {
             />
           </section>
 
-          <aside className="flex flex-col rounded-2xl border border-border bg-bg-panel p-4">
+          <aside className="flex flex-col rounded-xl border border-border bg-bg-panel p-4">
             <p className="mb-3 text-[13px] font-semibold text-text">
-              Your scenes
+              Filmstrip scenes
             </p>
             <div className="mb-3 flex flex-col gap-2">
               {scenes.map((scene) => {
@@ -294,7 +292,7 @@ export default function ScenesPage() {
           </aside>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-8 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 sm:px-8">
           <Link
             href="/create"
             className="text-[13px] text-text-muted hover:text-text"
@@ -304,12 +302,11 @@ export default function ScenesPage() {
           <button
             type="button"
             onClick={() => router.push("/result")}
-            className="rounded-xl bg-accent px-5 py-3 text-[13px] font-semibold text-accent-ink"
+            className={btnPrimary}
           >
             Generate clips →
           </button>
         </div>
-      </div>
-    </>
+    </div>
   );
 }

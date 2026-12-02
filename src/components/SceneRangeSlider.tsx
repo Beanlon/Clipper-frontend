@@ -178,7 +178,7 @@ export function SceneRangeSlider({
         <span>Out {formatTimecode(outSec)}</span>
       </div>
       <p className="mt-2 text-[11px] text-text-faint">
-        Drag green handles for start/end
+        Drag orange handles for start/end
         {dragging ? ` · dragging ${dragging}` : ""}. Preview follows the
         playhead.
       </p>

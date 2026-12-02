@@ -12,6 +12,7 @@ export type LibraryItem = {
   title: string;
   filename: string;
   captionOverlay: string;
+  offer: string;
   status: ClipStatus;
   scenes: number;
   captionStyle: CaptionStyle;
@@ -47,6 +48,7 @@ const AUTH_EMAIL_KEY = "clipper.auth.email";
 const SETTINGS_KEY = "clipper.createSettings";
 const SCENES_KEY = "clipper.scenes";
 const SOURCE_KEY = "clipper.source";
+const BRIEF_KEY = "clipper.brief";
 
 export const DEFAULT_SETTINGS: CreateSettings = {
   captions: "Bold",
@@ -60,64 +62,68 @@ export const DEFAULT_SETTINGS: CreateSettings = {
 export const MOCK_LIBRARY: LibraryItem[] = [
   {
     id: "1",
-    title: "A little further",
-    filename: "cordillera_morning.mp4",
-    captionOverlay: "TAKE THE LONG WAY.",
+    title: "Why most traders quit in week 2",
+    filename: "tradeflow-qna-full.mp4",
+    captionOverlay: "MOST TRADERS QUIT.",
+    offer: "TradeFlow Academy",
     status: "ready",
-    scenes: 1,
+    scenes: 3,
     captionStyle: "Bold",
     framing: "9:16",
     language: "EN",
-    durationLabel: "00:32",
-    sizeLabel: "12MB · MP4",
-    editedLabel: "Edited 2h ago",
+    durationLabel: "00:42",
+    sizeLabel: "3 clips",
+    editedLabel: "2h ago",
     local: true,
   },
   {
     id: "2",
-    title: "The ridge walk",
-    filename: "ridge_walk.mp4",
-    captionOverlay: "KEEP GOING.",
+    title: "Paano kumita sa reselling",
+    filename: "resell-kings.mp4",
+    captionOverlay: "RESELL KINGS.",
+    offer: "Resell Kings PH",
     status: "ready",
-    scenes: 1,
+    scenes: 2,
     captionStyle: "Bold",
     framing: "9:16",
-    language: "EN",
-    durationLabel: "00:24",
-    sizeLabel: "9MB · MP4",
-    editedLabel: "Edited yesterday",
+    language: "FIL",
+    durationLabel: "00:31",
+    sizeLabel: "2 clips",
+    editedLabel: "Yesterday",
     local: true,
   },
   {
     id: "3",
-    title: "Above the clouds",
-    filename: "clouds_cut.mp4",
-    captionOverlay: "STILL CLIMBING.",
+    title: "3 AI tools nobody talks about",
+    filename: "ai-creator-lab.mp4",
+    captionOverlay: "AI TOOLS.",
+    offer: "AI Creator Lab",
     status: "processing",
-    scenes: 2,
+    scenes: 4,
     captionStyle: "Karaoke",
     framing: "9:16",
     language: "EN",
-    durationLabel: "00:41",
+    durationLabel: "00:55",
     sizeLabel: "—",
-    editedLabel: "Processing",
+    editedLabel: "Just now",
     progress: 64,
-    progressLabel: "Building captions… 64%",
+    progressLabel: "Captioning 2 of 4",
     local: true,
   },
   {
     id: "4",
-    title: "Hook test",
-    filename: "hook_draft.mp4",
+    title: "Gym split that actually works",
+    filename: "iron-protocol.mp4",
     captionOverlay: "WAIT FOR IT.",
+    offer: "Iron Protocol",
     status: "draft",
-    scenes: 1,
+    scenes: 0,
     captionStyle: "Minimal",
     framing: "9:16",
     language: "EN",
-    durationLabel: "00:18",
-    sizeLabel: "Draft",
-    editedLabel: "Draft · local",
+    durationLabel: "—",
+    sizeLabel: "Brief parsed · no scenes yet",
+    editedLabel: "3d ago",
     local: true,
   },
 ];
@@ -215,6 +221,25 @@ export function loadSourceStub(): { kind: string; label: string } | null {
   try {
     const raw = localStorage.getItem(SOURCE_KEY);
     return raw ? (JSON.parse(raw) as { kind: string; label: string }) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveBriefStub(payload: {
+  text: string;
+  parsed: boolean;
+}): void {
+  localStorage.setItem(BRIEF_KEY, JSON.stringify({ ...payload, at: Date.now() }));
+}
+
+export function loadBriefStub(): { text: string; parsed: boolean } | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(BRIEF_KEY);
+    return raw
+      ? (JSON.parse(raw) as { text: string; parsed: boolean })
+      : null;
   } catch {
     return null;
   }

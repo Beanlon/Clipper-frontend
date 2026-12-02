@@ -14,7 +14,7 @@ Local-first Whop clipping desk — dark CapCut-style studio with brief → scene
 | `/create` | Source + Whop brief parse + clip style |
 | `/scenes` | Filmstrip In/Out slider + 9:16 live preview |
 | `/result` | Preview · compliance checklist · Save / Edit |
-| `/editor` | CapCut NLE shell (tools · bin · preview · inspector · timeline) |
+| `/editor` | Clipper NLE (detected clips · 9:16 preview · Score & Script · timeline) |
 | `/settings` | Defaults + local storage + sign out |
 
 ## Dark studio tokens (Lovable orange)

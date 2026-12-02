@@ -153,7 +153,7 @@ export function SegmentedControl<T extends string>({
           onClick={() => onChange(opt)}
           className={
             value === opt
-              ? "rounded-md bg-accent px-3.5 py-1.5 text-center text-sm font-medium text-accent-ink"
+              ? "rounded-md bg-ink px-3.5 py-1.5 text-center text-sm font-medium text-ink-foreground"
               : "rounded-md px-3.5 py-1.5 text-center text-sm font-medium text-text-muted transition hover:text-text"
           }
         >

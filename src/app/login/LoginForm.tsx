@@ -29,7 +29,7 @@ export function LoginForm() {
     <div className="flex min-h-dvh flex-col bg-bg-app text-text">
       <div className="grid flex-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <section className="relative flex flex-col justify-center overflow-hidden border-b border-border bg-bg-stage px-6 py-12 sm:px-12 lg:border-r lg:border-b-0 lg:px-16">
-          <div className="pointer-events-none absolute inset-0 opacity-40">
+          <div className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero-login.jpg"
@@ -38,7 +38,7 @@ export function LoginForm() {
             />
             <div className="hero-scrim absolute inset-0" />
           </div>
-          <div className="relative z-10">
+          <div className="relative z-10 text-ink-foreground">
             <BrandMark className="size-12 sm:size-14" />
             <h1 className="mt-5 font-brand text-[13vw] font-extrabold leading-none tracking-tighter lg:text-[5.5vw]">
               Clipper
@@ -46,7 +46,7 @@ export function LoginForm() {
             <p className="mt-6 font-brand text-2xl font-bold tracking-tight text-accent sm:text-3xl">
               Clip faster for Whop gigs.
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-text-muted">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-foreground/80">
               Paste the offer brief, mark your scenes, and get vertical clips
               with English or Filipino captions — checked against the brief
               before you post.
